@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+
+.env
+.env.*
+!.env.example
+
+outputs/
+artifacts/
+playwright/.auth/
+playwright-report/
+test-results/
+
+.DS_Store
+*.log

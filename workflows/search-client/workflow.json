@@ -1,0 +1,100 @@
+{
+  "id": "search-client",
+  "title": "Search for a client",
+  "application": "Demo CRM",
+  "environment": "local_demo",
+  "dataPolicy": "synthetic_only",
+  "version": "0.1.0",
+  "steps": [
+    {
+      "id": "open-demo-crm",
+      "narration": "Open the demo client relationship management system.",
+      "risk": "safe",
+      "action": {
+        "type": "goto",
+        "url": "http://127.0.0.1:4173/demo-crm.html"
+      },
+      "pauseAfterMs": 800
+    },
+    {
+      "id": "search-training-client",
+      "narration": "Enter the fake training client name in the search field.",
+      "risk": "safe",
+      "action": {
+        "type": "fill",
+        "locator": {
+          "type": "role",
+          "role": "textbox",
+          "name": "Search"
+        },
+        "value": "Training Client"
+      },
+      "pauseAfterMs": 600
+    },
+    {
+      "id": "wait-for-result",
+      "narration": "Pause briefly for the search result to appear.",
+      "risk": "safe",
+      "action": {
+        "type": "wait",
+        "durationMs": 400
+      }
+    },
+    {
+      "id": "confirm-training-client-result",
+      "narration": "Confirm the fake training client result is visible.",
+      "risk": "safe",
+      "action": {
+        "type": "assertVisible",
+        "locator": {
+          "type": "role",
+          "role": "link",
+          "name": "Training Client"
+        },
+        "timeoutMs": 3000
+      }
+    },
+    {
+      "id": "open-training-client",
+      "narration": "Open the fake training client profile.",
+      "risk": "safe",
+      "action": {
+        "type": "click",
+        "locator": {
+          "type": "role",
+          "role": "link",
+          "name": "Training Client"
+        }
+      },
+      "pauseAfterMs": 700
+    },
+    {
+      "id": "open-cases-tab",
+      "narration": "Open the Cases tab on the fake client profile.",
+      "risk": "safe",
+      "action": {
+        "type": "click",
+        "locator": {
+          "type": "role",
+          "role": "tab",
+          "name": "Cases"
+        }
+      },
+      "pauseAfterMs": 700
+    },
+    {
+      "id": "confirm-open-cases",
+      "narration": "Confirm the open cases section is visible.",
+      "risk": "safe",
+      "action": {
+        "type": "assertVisible",
+        "locator": {
+          "type": "text",
+          "text": "Open cases",
+          "exact": true
+        },
+        "timeoutMs": 3000
+      }
+    }
+  ]
+}

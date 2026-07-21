@@ -1,0 +1,6 @@
+allowBuilds:
+  '@google/genai': false
+  bufferutil: false
+  ffmpeg-static: true
+  ffprobe-static: true
+  protobufjs: false

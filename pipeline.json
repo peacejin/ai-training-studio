@@ -1,0 +1,9 @@
+{
+  "planner": false,
+  "discovery": false,
+  "execute": true,
+  "voice": true,
+  "video": true,
+  "cache": true,
+  "resume": true
+}

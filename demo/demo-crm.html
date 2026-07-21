@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo CRM</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, Arial, sans-serif;
+        background: #f6f8fb;
+        color: #172033;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      header {
+        align-items: center;
+        background: #14213d;
+        color: #ffffff;
+        display: flex;
+        height: 72px;
+        justify-content: space-between;
+        padding: 0 32px;
+      }
+
+      main {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 360px 1fr;
+        padding: 32px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .panel {
+        background: #ffffff;
+        border: 1px solid #dde5ef;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgb(23 32 51 / 8%);
+        padding: 24px;
+      }
+
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      input {
+        border: 1px solid #aab7c8;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 12px;
+        width: 100%;
+      }
+
+      .result {
+        border-top: 1px solid #e4eaf2;
+        display: none;
+        margin-top: 20px;
+        padding-top: 16px;
+      }
+
+      .result a {
+        color: #0b5cab;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .profile {
+        display: none;
+      }
+
+      .tabs {
+        border-bottom: 1px solid #d8e0ea;
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      button {
+        background: #ffffff;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        color: #32425c;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        padding: 12px 4px;
+      }
+
+      button[aria-selected="true"] {
+        border-bottom-color: #2f6fed;
+        color: #172033;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .empty-state {
+        color: #68758a;
+        display: grid;
+        min-height: 260px;
+        place-items: center;
+        text-align: center;
+      }
+
+      .notice {
+        background: #fff6db;
+        border: 1px solid #efd58a;
+        border-radius: 6px;
+        margin-top: 16px;
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Demo CRM</strong>
+      <span>Training Environment</span>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="search-heading">
+        <h1 id="search-heading">Client Search</h1>
+        <p>Use fake training records only.</p>
+        <label for="search">Search</label>
+        <input id="search" name="search" autocomplete="off" />
+        <div class="result" id="search-result">
+          <a href="#profile" id="training-client-link">Training Client</a>
+          <p>Household ID: DEMO-1001</p>
+        </div>
+      </section>
+      <section class="panel" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div>
+            <h2>No client selected</h2>
+            <p>Search for "Training Client" to open the profile.</p>
+          </div>
+        </div>
+        <article id="profile" class="profile">
+          <h2>Training Client</h2>
+          <p>Fake household record for training demonstrations.</p>
+          <nav class="tabs" role="tablist" aria-label="Client sections">
+            <button id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel">
+              Overview
+            </button>
+            <button id="cases-tab" role="tab" aria-selected="false" aria-controls="cases-panel">
+              Cases
+            </button>
+          </nav>
+          <section id="overview-panel" class="tab-panel active" role="tabpanel" aria-labelledby="overview-tab">
+            <h3>Overview</h3>
+            <p>Status: Active training record</p>
+          </section>
+          <section id="cases-panel" class="tab-panel" role="tabpanel" aria-labelledby="cases-tab">
+            <h3>Open cases</h3>
+            <p>Annual review packet: Ready for training walkthrough.</p>
+            <div class="notice">No live client data is shown on this page.</div>
+          </section>
+        </article>
+      </section>
+    </main>
+    <script>
+      const search = document.querySelector("#search");
+      const result = document.querySelector("#search-result");
+      const profile = document.querySelector("#profile");
+      const emptyState = document.querySelector("#empty-state");
+      const link = document.querySelector("#training-client-link");
+      const overviewTab = document.querySelector("#overview-tab");
+      const casesTab = document.querySelector("#cases-tab");
+      const overviewPanel = document.querySelector("#overview-panel");
+      const casesPanel = document.querySelector("#cases-panel");
+
+      search.addEventListener("input", () => {
+        result.style.display = search.value.toLowerCase().includes("training")
+          ? "block"
+          : "none";
+      });
+
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        emptyState.style.display = "none";
+        profile.style.display = "block";
+      });
+
+      function selectTab(activeTab, inactiveTab, activePanel, inactivePanel) {
+        activeTab.setAttribute("aria-selected", "true");
+        inactiveTab.setAttribute("aria-selected", "false");
+        activePanel.classList.add("active");
+        inactivePanel.classList.remove("active");
+      }
+
+      overviewTab.addEventListener("click", () => {
+        selectTab(overviewTab, casesTab, overviewPanel, casesPanel);
+      });
+
+      casesTab.addEventListener("click", () => {
+        selectTab(casesTab, overviewTab, casesPanel, overviewPanel);
+      });
+    </script>
+  </body>
+</html>

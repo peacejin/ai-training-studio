@@ -1,0 +1,28 @@
+services:
+  dashboard:
+    build: .
+    image: training-video-agent:local
+    command:
+      - node
+      - dist/src/api/cli.js
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5174"
+      - --artifacts-dir
+      - artifacts
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-}
+      FFMPEG_PATH: ${FFMPEG_PATH:-}
+      FFPROBE_PATH: ${FFPROBE_PATH:-}
+    ports:
+      - "5174:5174"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./outputs:/app/outputs
+      - ./workflows:/app/workflows:ro
+      - ./pipeline.json:/app/pipeline.json:ro
+      - ./demo:/app/demo:ro
